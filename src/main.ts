@@ -8,7 +8,7 @@ import { initLogFile } from './functions/LogFile';
 import { initCommands } from './functions/Commands';
 import { infoNotification } from './functions/Notifications';
 import { checkName } from './functions/FileFolderName';
-import { OS, getComputerraumConfig, getOSBoolean, setOS } from './functions/OS';
+import { OS, getComputerRoomConfig, getOSBoolean, setOS } from './functions/OS';
 import { checkPaths, initPath } from './functions/Paths';
 import { initActivityBar } from './functions/ActivityBar';
 import { checkSettingsFile } from './functions/Settings';
@@ -40,7 +40,7 @@ export function activate(context: ExtensionContext): void {
         if (getOSBoolean(OS.macOS) || getOSBoolean(OS.linux)) {
             installExtension('vadimcn.vscode-lldb');
         }
-        if (!getComputerraumConfig()) {
+        if (!getComputerRoomConfig()) {
             installC();
             installJava();
             installPython();

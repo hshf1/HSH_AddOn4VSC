@@ -3,7 +3,7 @@ import { commands, env, ExtensionContext, Uri, window } from 'vscode';
 import { treeDataProvider } from './ActivityBar';
 import { setTasksFile } from './Tasks';
 import { reportAProblem } from './Report';
-import { getComputerraumConfig, getOSBoolean, OS, setComputerraumConfig } from './OS';
+import { getComputerRoomConfig, getOSBoolean, OS, setComputerRoomConfig } from './OS';
 import { switchDirectory } from './FileFolderName';
 import { addMissingSettings, setSettingsFile } from './Settings';
 import { errorNotification } from './Notifications';
@@ -61,7 +61,7 @@ const constregistercommands = [
     {
         name: getCommands()[6].command,
         callback: async () => {
-            const COMPUTERRAUM = getComputerraumConfig();
+            const COMPUTERROOM = getComputerRoomConfig();
 
             if (!getOSBoolean(OS.windows)) {
                 window.showInformationMessage('Diese Einstellung ist nur für Windows-Betriebssysteme notwendig.');
@@ -71,11 +71,11 @@ const constregistercommands = [
             let userSelection = await window.showWarningMessage("Möchtest du wirklich den Standort des Windows-Rechners wechseln?", "Ja", "Nein");
 
             if (userSelection === "Ja") {
-                if (COMPUTERRAUM) {
-                    setComputerraumConfig(false);
+                if (COMPUTERROOM) {
+                    setComputerRoomConfig(false);
                     window.showInformationMessage('Auf privater Windows-Rechner gestellt.');
                 } else {
-                    setComputerraumConfig(true);
+                    setComputerRoomConfig(true);
                     window.showInformationMessage('Auf HsH Windows-Rechner im Rechenzentrum gestellt.');
                 }
 

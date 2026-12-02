@@ -3,7 +3,7 @@ import { join } from 'path';
 import { exec } from 'child_process';
 
 import { writeLog } from './LogFile';
-import { OS, getComputerraumConfig, getOSBoolean, getOSString } from './OS';
+import { OS, getComputerRoomConfig, getOSBoolean, getOSString } from './OS';
 import { initExtensionsDir } from './ExtensionPath';
 import { createFile, createFolder, restartVSC } from './Utils';
 import { getCTestProg, getJavaTestProg, getPythonTestProg } from '../constants/TestProgFiles';
@@ -19,7 +19,7 @@ export class Paths {
     constructor() {
         this.osRO = getOSString();
         this.userHomeRO = homedir();
-        this.hshRO = getComputerraumConfig();
+        this.hshRO = getComputerRoomConfig();
     }
 
     get userHome(): string {
@@ -119,7 +119,7 @@ export async function checkPaths(): Promise<void> {
         await initExtensionsDir();
         await deleteOldPath('C:\\Program Files (x86)\\Dev-Cpp\\MinGW64\\bin');
 
-        if (getComputerraumConfig()) {
+        if (getComputerRoomConfig()) {
             await addNewPath('C:\\Program Files\\mingw64\\bin');
         } else {
             await addNewPath('C:\\ProgramData\\chocolatey\\bin');

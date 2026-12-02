@@ -7,7 +7,7 @@ import { initPath } from "./Paths";
 import { initExtensionsDir } from "./ExtensionPath";
 
 let os = { windows: false, osx: false, linux: false, string: '' };
-let computerraum = false;
+let computerRoom = false;
 
 export enum OS {
     windows = 'Windows',
@@ -58,20 +58,20 @@ function initWinLocation(): void {
         infoNotification(`Username: ${username}`);
 
         if (username.startsWith('fh-h/') || username.startsWith('fh-h\\')) {
-            computerraum = true;
+            computerRoom = true;
         }
 
     } catch (error) {
         errorNotification(`Error: ${error}`);
     } finally {
-        writeLog(`Location: ${computerraum ? 'HsH-Rechner' : 'Privater Rechner'}`, 'INFO');
+        writeLog(`Location: ${computerRoom ? 'HsH-Rechner' : 'Privater Rechner'}`, 'INFO');
     }
 }
 
-export function setComputerraumConfig(tmp: boolean): void {
-    const oldConfig = getComputerraumConfig();
+export function setComputerRoomConfig(tmp: boolean): void {
+    const oldConfig = getComputerRoomConfig();
 
-    computerraum = tmp;
+    computerRoom = tmp;
 
     if (oldConfig !== tmp) {
         initPath();
@@ -79,6 +79,6 @@ export function setComputerraumConfig(tmp: boolean): void {
     }
 }
 
-export function getComputerraumConfig(): boolean {
-    return computerraum;
+export function getComputerRoomConfig(): boolean {
+    return computerRoom;
 }

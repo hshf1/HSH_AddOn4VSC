@@ -7,7 +7,7 @@ import { getPath } from "./Paths";
 import { writeLog } from "./LogFile";
 import { errorNotification, infoNotification } from "./Notifications";
 import { restartVSC } from "./Utils";
-import { getComputerraumConfig } from "./OS";
+import { getComputerRoomConfig } from "./OS";
 
 let initExtensionsDirRunning = false;
 
@@ -22,7 +22,7 @@ export async function initExtensionsDir(): Promise<void> {
 
         const CURRENTEXTENSIONPATH = await getUserExtensionDir();
 
-        if (getComputerraumConfig()) {
+        if (getComputerRoomConfig()) {
             if (CURRENTEXTENSIONPATH === EXTENSIONSDIRPATH_HSH) {
                 writeLog(`Extensionpfad bereits gesetzt: ${EXTENSIONSDIRPATH_HSH}`, "INFO");
             } else {
@@ -30,7 +30,7 @@ export async function initExtensionsDir(): Promise<void> {
                 writeLog(`Extensionspfad neu gesetzt: ${EXTENSIONSDIRPATH_HSH}`, 'INFO');
                 copyExtensions(EXTENSIONSDIRPATH, EXTENSIONSDIRPATH_HSH);
             }
-        } else if (!getComputerraumConfig() && CURRENTEXTENSIONPATH !== "%VSCODE_EXTENSIONS%") {
+        } else if (!getComputerRoomConfig() && CURRENTEXTENSIONPATH !== "%VSCODE_EXTENSIONS%") {
             exec(`setx VSCODE_EXTENSIONS ""`);
             writeLog(`Extensionspfad zurückgesetzt`, 'INFO');
         }
