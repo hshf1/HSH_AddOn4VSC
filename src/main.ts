@@ -63,7 +63,7 @@ export function activate(context: ExtensionContext): void {
         if (event.affectsConfiguration(EXERCISE_FOLDER_SETTING)) {
             const folder = getExerciseFolderSetting();
             if (folder && !isValidExercisePath(folder)) {
-                warningNotification(`"${folder}" enthält Umlaute, Leerzeichen oder Sonderzeichen und wird nicht verwendet.`, true)
+                warningNotification(`"${folder}" enthält Umlaute, Leerzeichen oder Sonderzeichen und wird nicht verwendet.`, true);
             }
             initPath();
             infoNotification(`Übungsordner: ${getPath().hshMainUserFolder}`, true);

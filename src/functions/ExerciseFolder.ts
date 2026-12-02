@@ -30,7 +30,7 @@ function isPrivateWindows(): boolean {
 
 async function askForCustomFolder(): Promise<string> {
     while (true) {
-        const folderUri = await window. showOpenDialog({
+        const folderUri = await window.showOpenDialog({
             canSelectFiles: false,
             canSelectFolders: true,
             canSelectMany: false,
@@ -39,7 +39,7 @@ async function askForCustomFolder(): Promise<string> {
         });
 
         if (!folderUri || !folderUri[0]) {
-            infoNotification(`Keine Auswahl getroffen, Standardordner ${DEFAULT_WINDOWS_EXERCISE_PARENT}HsH_Uebung wird verwendet`, true);
+            infoNotification(`Keine Auswahl getroffen, Standardordner ${DEFAULT_WINDOWS_EXERCISE_PARENT}HsH_Uebung wird verwendet.`, true);
             return DEFAULT_WINDOWS_EXERCISE_PARENT;
         }
 
@@ -50,7 +50,7 @@ async function askForCustomFolder(): Promise<string> {
 
         const retry = await window.showErrorMessage(
             `Der Pfad "${folder}" enthält Umlaute, Leerzeichen oder Sonderzeichen.`,
-            { modal: true, detail: 'Damit funktioniert der Debugger nicht. Erlaubt sind nur Buchstaben ohne Umlaute, Ziffern sowie _ - -' },
+            { modal: true, detail: 'Damit funktioniert der Debugger nicht. Erlaubt sind nur Buchstaben ohne Umlaute, Ziffern sowie _ - .' },
             'Anderen Ordner wählen',
             'Standard verwenden'
         );
