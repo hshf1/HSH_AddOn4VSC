@@ -7,7 +7,7 @@ import { errorNotification, infoNotification } from "./Notifications";
 export function createFolder(path: string) {
     try {
         if (!existsSync(path)) {
-            mkdirSync(path);
+            mkdirSync(path, { recursive: true });
             infoNotification(`Ordner wurde erstellt: ${path}`);
         }
     } catch (error: any) {
