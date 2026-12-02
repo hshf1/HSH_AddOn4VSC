@@ -4,7 +4,7 @@ import {
 } from 'vscode';
 
 import { getCommands } from '../constants/Commands';
-import { OS, getComputerraumConfig, getOSBoolean } from './OS';
+import { OS, getComputerRoomConfig, getOSBoolean } from './OS';
 import { infoNotification } from './Notifications';
 
 let dependenciesMain: Dependency[] = [];
@@ -96,7 +96,7 @@ async function aktualisieren(): Promise<void> {
         new Dependency('GitHub: VSCode (HsH-Repository)', TreeItemCollapsibleState.None, { command: 'open.link', title: 'Öffne Link', arguments: ['https://github.com/hshf1/VSCode'] }),
         new Dependency('GitHub: Vorlesung C (HsH-Repository)', TreeItemCollapsibleState.None, { command: 'open.link', title: 'Öffne Link', arguments: ['https://github.com/hshf1/VorlesungC'] }),
         new Dependency('In Verzeichnis der geöffneten Datei wechseln', TreeItemCollapsibleState.None, getCommands()[9]),
-        ...(!getComputerraumConfig()
+        ...(!getComputerRoomConfig()
             ? [new Dependency('Compiler', TreeItemCollapsibleState.Collapsed)]
             : []),
         new Dependency('Einstellungen', TreeItemCollapsibleState.Collapsed),
@@ -108,7 +108,7 @@ async function aktualisieren(): Promise<void> {
         new Dependency('tasks.json', TreeItemCollapsibleState.Collapsed),
         new Dependency('LogFile öffnen', TreeItemCollapsibleState.None, getCommands()[16]),
         ...(getOSBoolean(OS.windows)
-            ? [new Dependency(getComputerraumConfig() ? 'Ändern auf privaten Windows-Rechner' : 'Ändern auf HsH Windows-Rechner', TreeItemCollapsibleState.None, getCommands()[6])]
+            ? [new Dependency(getComputerRoomConfig() ? 'Ändern auf privaten Windows-Rechner' : 'Ändern auf HsH Windows-Rechner', TreeItemCollapsibleState.None, getCommands()[6])]
             : [])
     ];
 

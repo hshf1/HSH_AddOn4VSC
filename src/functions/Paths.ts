@@ -3,10 +3,11 @@ import { join } from 'path';
 import { exec } from 'child_process';
 
 import { writeLog } from './LogFile';
-import { OS, getComputerraumConfig, getOSBoolean, getOSString } from './OS';
+import { OS, getComputerRoomConfig, getOSBoolean, getOSString } from './OS';
 import { initExtensionsDir } from './ExtensionPath';
 import { createFile, createFolder, restartVSC } from './Utils';
 import { getCTestProg, getJavaTestProg, getPythonTestProg } from '../constants/TestProgFiles';
+import { DEFAULT_WINDOWS_EXERCISE_PARENT, getExerciseFolderSetting, isValidExercisePath } from './ExerciseFolder';
 
 let paths: Paths;
 let reloadNeeded: boolean = false;
@@ -14,12 +15,12 @@ let reloadNeeded: boolean = false;
 export class Paths {
     private readonly userHomeRO: string;
     private readonly osRO: string;
-    private readonly hshRO: boolean;
+    private readonly computerRoomRO: boolean;
 
     constructor() {
         this.osRO = getOSString();
         this.userHomeRO = homedir();
-        this.hshRO = getComputerraumConfig();
+        this.computerRoomRO = getComputerRoomConfig();
     }
 
     get userHome(): string {
@@ -44,8 +45,11 @@ export class Paths {
     }
 
     get userWorkParentFolder(): string {
-        if (this.hshRO) {
+        if (this.computerRoomRO) {
             return this.tempAddOn;
+        } else if (getOSBoolean(OS.windows)) {
+            const setting = getExerciseFolderSetting();
+            return setting && isValidExercisePath(setting) ? setting : DEFAULT_WINDOWS_EXERCISE_PARENT;
         } else {
             return join(this.userHomeRO, 'Documents');
         }
@@ -119,7 +123,7 @@ export async function checkPaths(): Promise<void> {
         await initExtensionsDir();
         await deleteOldPath('C:\\Program Files (x86)\\Dev-Cpp\\MinGW64\\bin');
 
-        if (getComputerraumConfig()) {
+        if (getComputerRoomConfig()) {
             await addNewPath('C:\\Program Files\\mingw64\\bin');
         } else {
             await addNewPath('C:\\ProgramData\\chocolatey\\bin');

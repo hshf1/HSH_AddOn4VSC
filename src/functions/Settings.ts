@@ -5,6 +5,7 @@ import { getPath } from "./Paths";
 import { OS, getOSBoolean } from "./OS";
 import { errorNotification, infoNotification, warningNotification } from "./Notifications";
 import { launchLinux, launchMac, launchWindows } from "../constants/Settings";
+import { EXERCISE_FOLDER_SETTING, getExerciseFolderSetting } from "./ExerciseFolder";
 
 export function checkSettingsFile(): void {
     const SETTINGSJSONPATH = join(getPath().vscUserData, 'settings.json');
@@ -81,6 +82,8 @@ function getSettingsContent() {
 
     return {
         "addon4vsc.sprache": "C",
+        // keep the chosen exercise folder when settings.json is rewritten (undefined is omitted)
+        [EXERCISE_FOLDER_SETTING]: getExerciseFolderSetting(),
         "terminal.integrated.scrollback": 10000,
         "liveshare.anonymousGuestApproval": "accept",
         "liveshare.guestApprovalRequired": false,
