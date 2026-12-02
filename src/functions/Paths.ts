@@ -7,7 +7,7 @@ import { OS, getComputerRoomConfig, getOSBoolean, getOSString } from './OS';
 import { initExtensionsDir } from './ExtensionPath';
 import { createFile, createFolder, restartVSC } from './Utils';
 import { getCTestProg, getJavaTestProg, getPythonTestProg } from '../constants/TestProgFiles';
-import { DEFAULT_WINDOWS_EXERCISE_PARENT, getExerciseFolderSetting } from './ExerciseFolder';
+import { DEFAULT_WINDOWS_EXERCISE_PARENT, getExerciseFolderSetting, isValidExercisePath } from './ExerciseFolder';
 
 let paths: Paths;
 let reloadNeeded: boolean = false;
@@ -48,7 +48,8 @@ export class Paths {
         if (this.computerRoomRO) {
             return this.tempAddOn;
         } else if (getOSBoolean(OS.windows)) {
-            return getExerciseFolderSetting() ?? DEFAULT_WINDOWS_EXERCISE_PARENT;
+            const setting = getExerciseFolderSetting();
+            return setting && isValidExercisePath(setting) ? setting : DEFAULT_WINDOWS_EXERCISE_PARENT;
         } else {
             return join(this.userHomeRO, 'Documents');
         }
