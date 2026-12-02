@@ -14,12 +14,12 @@ let reloadNeeded: boolean = false;
 export class Paths {
     private readonly userHomeRO: string;
     private readonly osRO: string;
-    private readonly hshRO: boolean;
+    private readonly computerRoomRO: boolean;
 
     constructor() {
         this.osRO = getOSString();
         this.userHomeRO = homedir();
-        this.hshRO = getComputerRoomConfig();
+        this.computerRoomRO = getComputerRoomConfig();
     }
 
     get userHome(): string {
@@ -44,7 +44,7 @@ export class Paths {
     }
 
     get userWorkParentFolder(): string {
-        if (this.hshRO) {
+        if (this.computerRoomRO) {
             return this.tempAddOn;
         } else {
             return join(this.userHomeRO, 'Documents');
