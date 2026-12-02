@@ -9,11 +9,12 @@ import { initCommands } from './functions/Commands';
 import { infoNotification } from './functions/Notifications';
 import { checkName } from './functions/FileFolderName';
 import { OS, getComputerRoomConfig, getOSBoolean, setOS } from './functions/OS';
-import { checkPaths, initPath } from './functions/Paths';
+import { checkPaths, getPath, initPath } from './functions/Paths';
 import { initActivityBar } from './functions/ActivityBar';
 import { checkSettingsFile } from './functions/Settings';
 import { checkTasksFile } from './functions/Tasks';
 import { installExtension } from './functions/Utils';
+import { EXERCISE_FOLDER_SETTING, ensureExerciseFolderChoice } from './functions/ExerciseFolder';
 
 // TODO: https://code.visualstudio.com/docs/cpp/config-mingw hier sind vielleicht bessere wege, um die Erweiterung zu verbessern
 // TODO: https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/README.md cmake build für mehrere dateien gleichzeitig kompilieren und eigene bib's
@@ -28,6 +29,7 @@ export function activate(context: ExtensionContext): void {
     }, async () => {
         infoNotification(`Initialisierung beginnt!`);
         setOS();
+        await ensureExerciseFolderChoice();
         initPath();
         initLogFile();
         initFolder();
@@ -56,6 +58,13 @@ export function activate(context: ExtensionContext): void {
 
     workspace.onDidSaveTextDocument(checkName);
     debug.onDidChangeBreakpoints(checkName);
+
+     context.subscriptions.push(workspace.onDidChangeConfiguration(event => {
+        if (event.affectsConfiguration(EXERCISE_FOLDER_SETTING)) {
+            initPath();
+            infoNotification(`Übungsordner: ${getPath().hshMainUserFolder}`, true);
+        }
+     }));
 }
 
 export function deactivate(): void {

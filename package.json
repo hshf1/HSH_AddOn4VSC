@@ -21,7 +21,17 @@
   ],
   "main": "./out/main.js",
   "contributes": {
-    "configuration": {},
+    "configuration": {
+      "title": "HSH_AddOn4VSC",
+      "properties": {
+        "addon4vsc.exerciseFolder": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Nur private Windows-Rechner: Ordner, in dem der Übungsordner `HsH_Uebung` angelegt wird (z. B. `C:\\` oder `D:\\Studium`). Leer lassen, um beim nächsten Start erneut gefragt zu werden."
+        }
+      }
+    },
     "viewsContainers": {
       "activitybar": [
         {
