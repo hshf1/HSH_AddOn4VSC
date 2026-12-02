@@ -46,6 +46,8 @@ export class Paths {
     get userWorkParentFolder(): string {
         if (this.computerRoomRO) {
             return this.tempAddOn;
+        } else if (getOSBoolean(OS.windows)) {
+            return 'C:\\';
         } else {
             return join(this.userHomeRO, 'Documents');
         }
