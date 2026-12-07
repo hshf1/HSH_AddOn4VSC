@@ -60,9 +60,9 @@ function installJavaWindows(): void {
     if (!existsSync("C:\\Program Files\\OpenJDK\\jdk-20.0.1\\bin")) {
         try {
             execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco install openjdk --version=20.0.1 -y -f && EXIT /B'"`);
-            infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`);
+            infoNotification(`Java-Compiler Installation wurde erfolgreich durchgeführt`, true);
         } catch (error) {
-            errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`);
+            errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`, true);
         }
     } else {
         infoNotification(`Java-Compiler ist bereits installiert!`, init, init);
@@ -73,9 +73,9 @@ function uninstallJavaWindows(): void {
     if (existsSync("C:\\Program Files\\OpenJDK\\jdk-20.0.1\\bin")) {
         try {
             execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco uninstall openjdk --version=20.0.1 -y -f && EXIT /B'"`);
-            infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`);
+            infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`, true);
         } catch (error) {
-            errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`);
+            errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
         }
     }
 }
@@ -92,9 +92,9 @@ function installJavaMacOS(): void {
             execSync(`brew install openjdk`);
             execSync(`echo 'export PATH="/usr/local/opt/openjdk/bin:$PATH"' >> ~/.zshrc`);
             execSync(`export CPPFLAGS="-I/usr/local/opt/openjdk/include"`);
-            infoNotification(`Java-Compiler Installation wurde erfolgreich durchgeführt`, true, true);
+            infoNotification(`Java-Compiler Installation wurde erfolgreich durchgeführt`, true);
         } catch (error) {
-            errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`, true, true);
+            errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`, true);
         }
     }
 }
@@ -103,10 +103,10 @@ function uninstallJavaMacOS(): void {
     try {
         if (existsSync(`/usr/local/Cellar/openjdk`)) {
             execSync(`brew uninstall --ignore-dependencies openjdk`);
-            infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`);
+            infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`, true);
         }
     } catch (error) {
-        errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`);
+        errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
     }
 }
 
@@ -118,9 +118,9 @@ function installJavaLinux(): void {
         try {
             checkSnap();
             execSync(`snap install openjdk`);
-            infoNotification(`Java-Compiler Installation wurde erfolgreich durchgeführt`);
+            infoNotification(`Java-Compiler Installation wurde erfolgreich durchgeführt`, true);
         } catch (error) {
-            errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`);
+            errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`, true);
         }
     }
 }
@@ -129,8 +129,8 @@ function uninstallJavaLinux(): void {
     try {
         execSync(`openjdk`);
         execSync(`sudo snap remove --purge openjdk`);
-        infoNotification(`Java-Compiler Installation wurde erfolgreich durchgeführt`);
+        infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`, true);
     } catch (error) {
-        errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`);
+        errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
     }
 }
