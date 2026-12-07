@@ -65,9 +65,9 @@ function installPythonWindows(): void {
         } catch (error) {
             try {
                 execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco install python3 -y -f && EXIT /B'"`);
-                infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true, true);
+                infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true);
             } catch (error) {
-                errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true, true);
+                errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true);
             }
         }
     }
@@ -77,9 +77,9 @@ function uninstallPythonWindows(): void {
     try {
         execSync(`python3 --version`);
         execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco uninstall python3 -y -f && EXIT /B'"`);
-        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true, true);
+        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true);
     } catch (error) {
-        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
+        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true);
     }
 }
 
@@ -90,9 +90,9 @@ function installPythonMacOS(): void {
     } catch (error) {
         try {
             execSync(`brew install python3`);
-            infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true, true);
+            infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true);
         } catch (error) {
-            errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true, true);
+            errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true);
         }
     }
 }
@@ -101,9 +101,9 @@ function uninstallPythonMacOS(): void {
     try {
         execSync(`python3 --version`);
         execSync(`brew uninstall --ignore-dependencies python3`);
-        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true, true);
+        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true);
     } catch (error) {
-        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
+        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true);
     }
 }
 
@@ -114,9 +114,9 @@ function installPythonLinux(): void {
     } catch (error) {
         try {
             execSync(`sudo apt install python3 -y`);
-            infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true, true);
+            infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true);
         } catch (error) {
-            errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true, true);
+            errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true);
         }
     }
 }
@@ -125,8 +125,8 @@ function uninstallPythonLinux(): void {
     try {
         execSync(`python3 --version`);
         execSync(`sudo apt remove python3 -y`);
-        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true, true);
+        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true);
     } catch (error) {
-        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
+        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true);
     }
 }
