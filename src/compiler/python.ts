@@ -3,8 +3,18 @@ import { execSync } from "child_process";
 import { errorNotification, infoNotification, withProgressNotification } from "../functions/Notifications";
 import { OS, getOSString } from "../functions/OS";
 import { installChoco } from "./chocolatey";
+import { Language } from "../functions/LanguageSetup";
+import { getPath } from "../functions/Paths";
+import { getPythonTestProg } from "../constants/TestProgFiles";
 
-let init = false;
+export const pythonLanguage: Language = {
+    name: 'Python',
+    extension: 'ms-python.python',
+    folder: () => getPath().pythonUebungsFolder,
+    testProgFile: () => getPath().pythonTestProgFile,
+    testProg: () => getPythonTestProg(),
+    install: () => installPython()
+};
 
 export function installPython(): void {
     let callback: (() => void) | undefined = undefined;
@@ -27,8 +37,6 @@ export function installPython(): void {
     if (callback !== undefined) {
         withProgressNotification(`Installiere / Überprüfe Python-Interpreter...`, false, callback);
     }
-
-    init = true;
 }
 
 export function uninstallPython(): void {
@@ -56,12 +64,12 @@ export function uninstallPython(): void {
 function installPythonWindows(): void {
     try {
         execSync(`python --version`);
-        infoNotification(`Python-Interpreter ist bereits installiert!`, init, init);
+        infoNotification(`Python-Interpreter ist bereits installiert!`, true);
     }
     catch (error) {
         try {
             execSync(`python3 --version`);
-            infoNotification(`Python-Interpreter ist bereits installiert!`, init, init);
+            infoNotification(`Python-Interpreter ist bereits installiert!`, true);
         } catch (error) {
             try {
                 execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco install python3 -y -f && EXIT /B'"`);
@@ -86,7 +94,7 @@ function uninstallPythonWindows(): void {
 function installPythonMacOS(): void {
     try {
         execSync(`python3 --version`);
-        infoNotification(`Python-Interpreter ist bereits installiert!`, init, init);
+        infoNotification(`Python-Interpreter ist bereits installiert!`, true);
     } catch (error) {
         try {
             execSync(`brew install python3`);
@@ -110,7 +118,7 @@ function uninstallPythonMacOS(): void {
 function installPythonLinux(): void {
     try {
         execSync(`python3 --version`);
-        infoNotification(`Python-Interpreter bereits installiert!`, init, init);
+        infoNotification(`Python-Interpreter bereits installiert!`, true);
     } catch (error) {
         try {
             execSync(`sudo apt install python3 -y`);

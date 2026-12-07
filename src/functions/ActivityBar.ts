@@ -143,12 +143,12 @@ async function aktualisieren(): Promise<void> {
     ];
 
     dependenciesJavaCompiler = [
-        new Dependency('Java-Compiler prüfen / installieren', TreeItemCollapsibleState.None, getCommands()[14]),
-        new Dependency('Java-Compiler deinstallieren', TreeItemCollapsibleState.None, getCommands()[20])
+        new Dependency('Java einrichten / prüfen', TreeItemCollapsibleState.None, getCommands()[14]),
+        new Dependency('Java deinstallieren', TreeItemCollapsibleState.None, getCommands()[20])
     ];
 
     dependenciesPythonInterpreter = [
-        new Dependency('Python-Interpreter prüfen / installieren', TreeItemCollapsibleState.None, getCommands()[15]),
-        new Dependency('Python-Interpreter deinstallieren', TreeItemCollapsibleState.None, getCommands()[21])
+        new Dependency('Python einrichten / prüfen', TreeItemCollapsibleState.None, getCommands()[15]),
+        new Dependency('Python deinstallieren', TreeItemCollapsibleState.None, getCommands()[21])
     ];
 }

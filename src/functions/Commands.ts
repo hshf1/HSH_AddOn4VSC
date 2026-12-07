@@ -9,8 +9,9 @@ import { addMissingSettings, setSettingsFile } from './Settings';
 import { errorNotification } from './Notifications';
 import { installChoco, removeChoco } from '../compiler/chocolatey';
 import { installC, uninstallC } from '../compiler/c';
-import { installJava, uninstallJava } from '../compiler/java';
-import { installPython, uninstallPython } from '../compiler/python';
+import { javaLanguage, uninstallJava } from '../compiler/java';
+import { pythonLanguage, uninstallPython } from '../compiler/python';
+import { setUpLanguage } from './LanguageSetup';
 import { openFile } from './Utils';
 import { getLogFilePath } from './LogFile';
 import { getPath } from './Paths';
@@ -134,13 +135,13 @@ const constregistercommands = [
     {
         name: getCommands()[14].command,
         callback: () => {
-            installJava();
+            setUpLanguage(javaLanguage);
         }
     },
     {
         name: getCommands()[15].command,
         callback: () => {
-            installPython();
+            setUpLanguage(pythonLanguage);
         }
     },
     {

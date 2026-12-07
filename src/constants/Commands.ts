@@ -16,13 +16,13 @@ export function getCommands(): Command[] {
         { command: 'oldsettingsjson.open', title: 'Alte settings.json öffnen' },
         { command: 'settingsjson.add', title: 'Fehlende Einstellungen in die settings.json setzen' },
         { command: 'tasks.open', title: 'Aktuelle tasks.json öffnen' },
-        { command: 'javacompiler.install', title: 'Java Compiler prüfen / installieren' },
-        { command: 'pythoninterpreter.install', title: 'Python Interpreter prüfen / installieren' }, // 15
+        { command: 'javacompiler.install', title: 'Java einrichten / prüfen' },
+        { command: 'pythoninterpreter.install', title: 'Python einrichten / prüfen' }, // 15
         { command: 'logfile.open', title: 'Aktuelle LogFile öffnen' },
         { command: 'chocolatey.install', title: 'Chocolatey installieren' },
         { command: 'chocolatey.uninstall', title: 'Chocolatey deinstallieren' },
         { command: 'uninstall.compiler', title: 'C Compiler deinstallieren' }, 
-        { command: 'javacompiler.uninstall', title: 'Java Compiler deinstallieren' }, // 20
-        { command: 'pythoninterpreter.uninstall', title: 'Python Interpreter deinstallieren' }
+        { command: 'javacompiler.uninstall', title: 'Java deinstallieren' }, // 20
+        { command: 'pythoninterpreter.uninstall', title: 'Python deinstallieren' }
     ];
 }
