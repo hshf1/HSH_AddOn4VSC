@@ -1,7 +1,7 @@
 import { existsSync } from 'fs';
 import { window } from 'vscode';
 
-import { createFile, createFolder, installExtension } from './Utils';
+import { createFile, createFolder, installExtension, uninstallExtension } from './Utils';
 
 /**
  * Alles, was zum Einrichten einer Sprache (Java, Python) gehört.
@@ -15,6 +15,7 @@ export interface Language {
     testProgFile: () => string;
     testProg: () => string;
     install: () => void;
+    uninstall: () => void;
 }
 
 export async function setUpLanguage(lang: Language): Promise<void> {
@@ -41,4 +42,22 @@ export async function setUpLanguage(lang: Language): Promise<void> {
     if (createTestProg) {
         createFile(lang.testProgFile(), lang.testProg());
     }
+}
+
+export async function removeLanguage(lang: Language): Promise<void> {
+    const answer = await window.showWarningMessage(
+        `Soll ${lang.name} wirklich deinstalliert werden?`,
+        {
+            modal: true,
+            detail: `Entfernt werden ${lang.name} und die VS Code-Erweiterung ${lang.extension}. Der Übungsordner bleibt erhalten: ${lang.folder()}`
+        },
+        'Deinstallieren'
+    );
+
+    if (answer !== 'Deinstallieren') {
+        return;
+    }
+
+    await uninstallExtension(lang.extension);
+    lang.uninstall();
 }

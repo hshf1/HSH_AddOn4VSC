@@ -13,7 +13,8 @@ export const pythonLanguage: Language = {
     folder: () => getPath().pythonUebungsFolder,
     testProgFile: () => getPath().pythonTestProgFile,
     testProg: () => getPythonTestProg(),
-    install: () => installPython()
+    install: () => installPython(),
+    uninstall: () => uninstallPython()
 };
 
 export function installPython(): void {

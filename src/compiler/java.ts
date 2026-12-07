@@ -16,7 +16,8 @@ export const javaLanguage: Language = {
     folder: () => getPath().javaUebungsFolder,
     testProgFile: () => getPath().javaTestProgFile,
     testProg: () => getJavaTestProg(),
-    install: () => installJava()
+    install: () => installJava(),
+    uninstall: () => uninstallJava()
 };
 
 export function installJava(): void {
@@ -85,6 +86,8 @@ function uninstallJavaWindows(): void {
         } catch (error) {
             errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
         }
+    } else {
+        infoNotification(`Java-Compiler ist nicht installiert.`, true);
     }
 }
 
@@ -112,6 +115,8 @@ function uninstallJavaMacOS(): void {
         if (existsSync(`/usr/local/Cellar/openjdk`)) {
             execSync(`brew uninstall --ignore-dependencies openjdk`);
             infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`, true);
+        } else {
+            infoNotification(`Java-Compiler ist nicht installiert.`, true);
         }
     } catch (error) {
         errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
