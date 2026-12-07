@@ -15,7 +15,7 @@ let dependenciesCompiler: Dependency[] = [];
 let dependenciesChocolatey: Dependency[] = [];
 let dependenciesCCompiler: Dependency[] = [];
 let dependenciesJavaCompiler: Dependency[] = [];
-let dependenciesPythonCompiler: Dependency[] = [];
+let dependenciesPythonInterpreter: Dependency[] = [];
 
 export let treeDataProvider: DepNodeProvider;
 
@@ -70,8 +70,8 @@ class DepNodeProvider implements TreeDataProvider<Dependency> {
             return [...dependenciesCCompiler];
         } else if (dependency.label === 'Java-Compiler') {
             return [...dependenciesJavaCompiler];
-        } else if (dependency.label === 'Python-Compiler') {
-            return [...dependenciesPythonCompiler];
+        } else if (dependency.label === 'Python-Interpreter') {
+            return [...dependenciesPythonInterpreter];
         } else {
             return [];
         }
@@ -129,7 +129,7 @@ async function aktualisieren(): Promise<void> {
         ? [new Dependency('Chocolatey (Zur installation von Compilern)', TreeItemCollapsibleState.Collapsed)] : []),
         new Dependency('C-Compiler', TreeItemCollapsibleState.Collapsed),
         new Dependency('Java-Compiler', TreeItemCollapsibleState.Collapsed),
-        new Dependency('Python-Compiler', TreeItemCollapsibleState.Collapsed)
+        new Dependency('Python-Interpreter', TreeItemCollapsibleState.Collapsed)
     ];
 
     dependenciesChocolatey = [
@@ -147,8 +147,8 @@ async function aktualisieren(): Promise<void> {
         new Dependency('Java-Compiler deinstallieren', TreeItemCollapsibleState.None, getCommands()[20])
     ];
 
-    dependenciesPythonCompiler = [
-        new Dependency('Python-Compiler prüfen / installieren', TreeItemCollapsibleState.None, getCommands()[15]),
-        new Dependency('Python-Compiler deinstallieren', TreeItemCollapsibleState.None, getCommands()[21])
+    dependenciesPythonInterpreter = [
+        new Dependency('Python-Interpreter prüfen / installieren', TreeItemCollapsibleState.None, getCommands()[15]),
+        new Dependency('Python-Interpreter deinstallieren', TreeItemCollapsibleState.None, getCommands()[21])
     ];
 }

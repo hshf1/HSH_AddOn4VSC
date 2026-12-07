@@ -25,7 +25,7 @@ export function installPython(): void {
     }
 
     if (callback !== undefined) {
-        withProgressNotification(`Installiere / Überprüfe Python-Compiler...`, false, callback);
+        withProgressNotification(`Installiere / Überprüfe Python-Interpreter...`, false, callback);
     }
 
     init = true;
@@ -49,25 +49,25 @@ export function uninstallPython(): void {
     }
 
     if (callback !== undefined) {
-        withProgressNotification(`Deinstalliere Python-Compiler...`, false, callback);
+        withProgressNotification(`Deinstalliere Python-Interpreter...`, false, callback);
     }
 }
 
 function installPythonWindows(): void {
     try {
         execSync(`python --version`);
-        infoNotification(`Python-Compiler ist bereits installiert!`, init, init);
+        infoNotification(`Python-Interpreter ist bereits installiert!`, init, init);
     }
     catch (error) {
         try {
             execSync(`python3 --version`);
-            infoNotification(`Python-Compiler ist bereits installiert!`, init, init);
+            infoNotification(`Python-Interpreter ist bereits installiert!`, init, init);
         } catch (error) {
             try {
                 execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco install python3 -y -f && EXIT /B'"`);
-                infoNotification(`Python-Compiler Installation wurde erfolgreich durchgeführt`, true, true);
+                infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true, true);
             } catch (error) {
-                errorNotification(`Python-Compiler Installation wurde nicht erfolgreich durchgeführt`, true, true);
+                errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true, true);
             }
         }
     }
@@ -77,22 +77,22 @@ function uninstallPythonWindows(): void {
     try {
         execSync(`python3 --version`);
         execSync(`powershell -Command "Start-Process cmd -Wait -Verb runAs -ArgumentList '/k choco uninstall python3 -y -f && EXIT /B'"`);
-        infoNotification(`Python-Compiler Deinstallation wurde erfolgreich durchgeführt`, true, true);
+        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true, true);
     } catch (error) {
-        errorNotification(`Python-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
+        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
     }
 }
 
 function installPythonMacOS(): void {
     try {
         execSync(`python3 --version`);
-        infoNotification(`Python-Compiler ist bereits installiert!`, init, init);
+        infoNotification(`Python-Interpreter ist bereits installiert!`, init, init);
     } catch (error) {
         try {
             execSync(`brew install python3`);
-            infoNotification(`Python-Compiler Installation wurde erfolgreich durchgeführt`, true, true);
+            infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true, true);
         } catch (error) {
-            errorNotification(`Python-Compiler Installation wurde nicht erfolgreich durchgeführt`, true, true);
+            errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true, true);
         }
     }
 }
@@ -101,22 +101,22 @@ function uninstallPythonMacOS(): void {
     try {
         execSync(`python3 --version`);
         execSync(`brew uninstall --ignore-dependencies python3`);
-        infoNotification(`Python-Compiler Deinstallation wurde erfolgreich durchgeführt`, true, true);
+        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true, true);
     } catch (error) {
-        errorNotification(`Python-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
+        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
     }
 }
 
 function installPythonLinux(): void {
     try {
         execSync(`python3 --version`);
-        infoNotification(`Python-Compiler bereits installiert!`, init, init);
+        infoNotification(`Python-Interpreter bereits installiert!`, init, init);
     } catch (error) {
         try {
             execSync(`sudo apt install python3 -y`);
-            infoNotification(`Python-Compiler Installation wurde erfolgreich durchgeführt`, true, true);
+            infoNotification(`Python-Interpreter Installation wurde erfolgreich durchgeführt`, true, true);
         } catch (error) {
-            errorNotification(`Python-Compiler Installation wurde nicht erfolgreich durchgeführt`, true, true);
+            errorNotification(`Python-Interpreter Installation wurde nicht erfolgreich durchgeführt`, true, true);
         }
     }
 }
@@ -125,8 +125,8 @@ function uninstallPythonLinux(): void {
     try {
         execSync(`python3 --version`);
         execSync(`sudo apt remove python3 -y`);
-        infoNotification(`Python-Compiler Deinstallation wurde erfolgreich durchgeführt`, true, true);
+        infoNotification(`Python-Interpreter Deinstallation wurde erfolgreich durchgeführt`, true, true);
     } catch (error) {
-        errorNotification(`Python-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
+        errorNotification(`Python-Interpreter Deinstallation wurde nicht erfolgreich durchgeführt`, true, true);
     }
 }
