@@ -12,7 +12,7 @@ import { installC, uninstallC } from '../compiler/c';
 import { javaLanguage, uninstallJava } from '../compiler/java';
 import { pythonLanguage, uninstallPython } from '../compiler/python';
 import { setUpLanguage } from './LanguageSetup';
-import { openFile } from './Utils';
+import { installExtension, openFile } from './Utils';
 import { getLogFilePath } from './LogFile';
 import { getPath } from './Paths';
 import { getCommands } from '../constants/Commands';
@@ -77,6 +77,8 @@ const constregistercommands = [
                     window.showInformationMessage('Auf privater Windows-Rechner gestellt.');
                 } else {
                     setComputerRoomConfig(true);
+                    installExtension(javaLanguage.extension);
+                    installExtension(pythonLanguage.extension);
                     window.showInformationMessage('Auf HsH Windows-Rechner im Rechenzentrum gestellt.');
                 }
 
