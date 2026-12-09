@@ -6,8 +6,19 @@ import { errorNotification, infoNotification, withProgressNotification } from ".
 import { OS, getOSString } from "../functions/OS";
 import { installChoco } from "./chocolatey";
 import { checkSnap } from "./snapLinux";
+import { Language } from "../functions/LanguageSetup";
+import { getPath } from "../functions/Paths";
+import { getJavaTestProg } from "../constants/TestProgFiles";
 
-let init = false;
+export const javaLanguage: Language = {
+    name: 'Java',
+    extension: 'vscjava.vscode-java-pack',
+    folder: () => getPath().javaUebungsFolder,
+    testProgFile: () => getPath().javaTestProgFile,
+    testProg: () => getJavaTestProg(),
+    install: () => installJava(),
+    uninstall: () => uninstallJava()
+};
 
 export function installJava(): void {
     let callback: (() => void) | undefined = undefined;
@@ -30,8 +41,6 @@ export function installJava(): void {
     if (callback !== undefined) {
         withProgressNotification(`Installiere / Überprüfe Java-Compiler...`, false, callback);
     }
-
-    init = true;
 }
 
 export function uninstallJava(): void {
@@ -65,7 +74,7 @@ function installJavaWindows(): void {
             errorNotification(`Java-Compiler Installation wurde nicht erfolgreich durchgeführt`, true);
         }
     } else {
-        infoNotification(`Java-Compiler ist bereits installiert!`, init, init);
+        infoNotification(`Java-Compiler ist bereits installiert!`, true);
     }
 }
 
@@ -77,13 +86,15 @@ function uninstallJavaWindows(): void {
         } catch (error) {
             errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
         }
+    } else {
+        infoNotification(`Java-Compiler ist nicht installiert.`, true);
     }
 }
 
 function installJavaMacOS(): void {
     try {
         if(existsSync(`/usr/local/Cellar/openjdk`)) {
-            infoNotification(`Java-Compiler bereits installiert!`, init, init);
+            infoNotification(`Java-Compiler bereits installiert!`, true);
         } else {
             throw error(`OpenJDK nicht vorhanden`);
         }
@@ -104,6 +115,8 @@ function uninstallJavaMacOS(): void {
         if (existsSync(`/usr/local/Cellar/openjdk`)) {
             execSync(`brew uninstall --ignore-dependencies openjdk`);
             infoNotification(`Java-Compiler Deinstallation wurde erfolgreich durchgeführt`, true);
+        } else {
+            infoNotification(`Java-Compiler ist nicht installiert.`, true);
         }
     } catch (error) {
         errorNotification(`Java-Compiler Deinstallation wurde nicht erfolgreich durchgeführt`, true);
@@ -113,7 +126,7 @@ function uninstallJavaMacOS(): void {
 function installJavaLinux(): void {
     try {
         execSync(`openjdk`);
-        infoNotification(`Java-Compiler bereits installiert!`, init, init);
+        infoNotification(`Java-Compiler bereits installiert!`, true);
     } catch (error) {
         try {
             checkSnap();

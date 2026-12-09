@@ -57,3 +57,17 @@ export function installExtension(extension: string): void {
         errorNotification(`Fehler beim installieren von ${extension}: ${error}`);
     }
 }
+
+export async function uninstallExtension(extension: string): Promise<void> {
+    if (!extensions.getExtension(extension)) {
+        infoNotification(`${extension} ist nicht installiert`);
+        return;
+    }
+
+    try {
+        infoNotification(`${extension} wird deinstalliert`);
+        await commands.executeCommand('workbench.extensions.uninstallExtension', extension);
+    } catch (error) {
+        errorNotification(`Fehler beim deinstallieren von ${extension}: ${error}`);
+    }
+}

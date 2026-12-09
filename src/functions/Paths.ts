@@ -106,12 +106,15 @@ export function initPath(): void {
     createFolder(paths.tempAddOn);
     createFolder(paths.hshMainUserFolder);
     createFolder(paths.cUebungsFolder);
-    createFolder(paths.javaUebungsFolder);
-    createFolder(paths.pythonUebungsFolder);
-
     createFile(paths.cTestProgFile, getCTestProg());
-    createFile(paths.javaTestProgFile, getJavaTestProg());
-    createFile(paths.pythonTestProgFile, getPythonTestProg());
+
+    // Java und Python: im RZ immer, auf privaten Rechnern erst über "einrichten" im Menü
+    if (getComputerRoomConfig()) {
+        createFolder(paths.javaUebungsFolder);
+        createFolder(paths.pythonUebungsFolder);
+        createFile(paths.javaTestProgFile, getJavaTestProg());
+        createFile(paths.pythonTestProgFile, getPythonTestProg());
+    }
 }
 
 export function getPath(): Paths {

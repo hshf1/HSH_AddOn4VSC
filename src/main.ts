@@ -1,8 +1,8 @@
 import { ExtensionContext, ProgressLocation, debug, window, workspace } from 'vscode';
 
 import { installC } from './compiler/c';
-import { installJava } from './compiler/java';
-import { installPython } from './compiler/python';
+import { javaLanguage } from './compiler/java';
+import { pythonLanguage } from './compiler/python';
 import { initFolder } from './functions/CheckFolder';
 import { initLogFile } from './functions/LogFile';
 import { initCommands } from './functions/Commands';
@@ -37,15 +37,14 @@ export function activate(context: ExtensionContext): void {
         installExtension('formulahendry.code-runner');
         installExtension('ms-vsliveshare.vsliveshare');
         installExtension('ms-vscode.cpptools');
-        installExtension('vscjava.vscode-java-pack');
-        installExtension('ms-python.python');
         if (getOSBoolean(OS.macOS) || getOSBoolean(OS.linux)) {
             installExtension('vadimcn.vscode-lldb');
         }
-        if (!getComputerRoomConfig()) {
+        if (getComputerRoomConfig()) {
+            installExtension(javaLanguage.extension);
+            installExtension(pythonLanguage.extension);
+        } else {
             installC();
-            installJava();
-            installPython();
         }
         checkSettingsFile();
         checkTasksFile();

@@ -9,9 +9,10 @@ import { addMissingSettings, setSettingsFile } from './Settings';
 import { errorNotification } from './Notifications';
 import { installChoco, removeChoco } from '../compiler/chocolatey';
 import { installC, uninstallC } from '../compiler/c';
-import { installJava, uninstallJava } from '../compiler/java';
-import { installPython, uninstallPython } from '../compiler/python';
-import { openFile } from './Utils';
+import { javaLanguage } from '../compiler/java';
+import { pythonLanguage } from '../compiler/python';
+import { removeLanguage, setUpLanguage } from './LanguageSetup';
+import { installExtension, openFile } from './Utils';
 import { getLogFilePath } from './LogFile';
 import { getPath } from './Paths';
 import { getCommands } from '../constants/Commands';
@@ -76,6 +77,8 @@ const constregistercommands = [
                     window.showInformationMessage('Auf privater Windows-Rechner gestellt.');
                 } else {
                     setComputerRoomConfig(true);
+                    installExtension(javaLanguage.extension);
+                    installExtension(pythonLanguage.extension);
                     window.showInformationMessage('Auf HsH Windows-Rechner im Rechenzentrum gestellt.');
                 }
 
@@ -134,13 +137,13 @@ const constregistercommands = [
     {
         name: getCommands()[14].command,
         callback: () => {
-            installJava();
+            setUpLanguage(javaLanguage);
         }
     },
     {
         name: getCommands()[15].command,
         callback: () => {
-            installPython();
+            setUpLanguage(pythonLanguage);
         }
     },
     {
@@ -172,13 +175,13 @@ const constregistercommands = [
     {
         name: getCommands()[20].command,
         callback: () => {
-            uninstallJava();
+            removeLanguage(javaLanguage);
         }
     },
     {
         name: getCommands()[21].command,
         callback: () => {
-            uninstallPython();
+            removeLanguage(pythonLanguage);
         }
     }
 ];
